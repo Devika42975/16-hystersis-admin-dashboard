@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <h2>AdminHub</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <span class="icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span class="icon">👥</span>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <span class="icon">📦</span>
+                    <span>Products</span>
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <span class="icon">🛒</span>
+                    <span>Orders</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <span class="icon">📋</span>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar" id="toggleSidebar">☰</button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <button>🔍</button>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" title="Notifications">
+                            <span class="notification-badge">5</span>
+                            🔔
+                        </button>
+                        <button class="icon-btn" title="Messages">💬</button>
+                        <div class="user-profile">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%2300B4D8' width='200' height='200'/%3E%3Ctext x='50%' y='50%' font-size='100' fill='white' text-anchor='middle' dominant-baseline='central'%3EAP%3C/text%3E%3C/svg%3E" alt="Admin">
+                            <div class="profile-menu">
+                                <a href="#">👤 Profile</a>
+                                <a href="#">⚙️ Settings</a>
+                                <a href="#">🚪 Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content">
+                <!-- Dashboard Page -->
+                <section id="dashboard-page" class="page active">
+                    <!-- KPI Cards -->
+                    <div class="kpi-section">
+                        <h2>Key Performance Indicators</h2>
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-icon">💰</div>
+                                <div class="kpi-content">
+                                    <h3>Total Revenue</h3>
+                                    <p class="kpi-value">$125,430</p>
+                                    <span class="kpi-change positive">⬆ 12.5%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">👥</div>
+                                <div class="kpi-content">
+                                    <h3>Total Users</h3>
+                                    <p class="kpi-value">8,432</p>
+                                    <span class="kpi-change positive">⬆ 8.2%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">📦</div>
+                                <div class="kpi-content">
+                                    <h3>Products</h3>
+                                    <p class="kpi-value">1,245</p>
+                                    <span class="kpi-change negative">⬇ 2.1%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">🛒</div>
+                                <div class="kpi-content">
+                                    <h3>Orders Today</h3>
+                                    <p class="kpi-value">342</p>
+                                    <span class="kpi-change positive">⬆ 15.3%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-section">
+                        <div class="chart-card">
+                            <h3>Revenue Trend</h3>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Sales by Category</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Tables Section -->
+                    <div class="table-section">
+                        <div class="section-header">
+                            <h3>Recent Orders</h3>
+                            <button class="btn btn-secondary">View All</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-001</td>
+                                    <td>John Doe</td>
+                                    <td>Laptop Pro</td>
+                                    <td>$1,299</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>2024-02-18</td>
+                                    <td><button class="action-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-002</td>
+                                    <td>Jane Smith</td>
+                                    <td>Wireless Mouse</td>
+                                    <td>$29.99</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td>2024-02-17</td>
+                                    <td><button class="action-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-003</td>
+                                    <td>Mike Johnson</td>
+                                    <td>USB-C Cable</td>
+                                    <td>$15.99</td>
+                                    <td><span class="badge badge-processing">Processing</span></td>
+                                    <td>2024-02-16</td>
+                                    <td><button class="action-btn">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-004</td>
+                                    <td>Sarah Wilson</td>
+                                    <td>Keyboard</td>
+                                    <td>$89.99</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>2024-02-15</td>
+                                    <td><button class="action-btn">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics Page -->
+                <section id="analytics-page" class="page">
+                    <div class="analytics-container">
+                        <h2>Analytics Overview</h2>
+                        <div class="analytics-filters">
+                            <select>
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 90 Days</option>
+                            </select>
+                            <button class="btn btn-primary">Export Report</button>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="metric-card">
+                                <h4>Page Views</h4>
+                                <p class="metric-value">45,230</p>
+                            </div>
+                            <div class="metric-card">
+                                <h4>Unique Visitors</h4>
+                                <p class="metric-value">12,450</p>
+                            </div>
+                            <div class="metric-card">
+                                <h4>Bounce Rate</h4>
+                                <p class="metric-value">32.5%</p>
+                            </div>
+                            <div class="metric-card">
+                                <h4>Conversion Rate</h4>
+                                <p class="metric-value">3.2%</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Page -->
+                <section id="users-page" class="page">
+                    <div class="users-container">
+                        <div class="section-header">
+                            <h2>User Management</h2>
+                            <button class="btn btn-primary" id="addUserBtn">+ Add User</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#USR-001</td>
+                                    <td>Priya Kumar</td>
+                                    <td>priya@example.com</td>
+                                    <td>Admin</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>2023-01-15</td>
+                                    <td>
+                                        <button class="action-btn">Edit</button>
+                                        <button class="action-btn delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#USR-002</td>
+                                    <td>Rajesh Singh</td>
+                                    <td>rajesh@example.com</td>
+                                    <td>Editor</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>2023-05-20</td>
+                                    <td>
+                                        <button class="action-btn">Edit</button>
+                                        <button class="action-btn delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#USR-003</td>
+                                    <td>Ananya Patel</td>
+                                    <td>ananya@example.com</td>
+                                    <td>Viewer</td>
+                                    <td><span class="badge badge-inactive">Inactive</span></td>
+                                    <td>2023-08-10</td>
+                                    <td>
+                                        <button class="action-btn">Edit</button>
+                                        <button class="action-btn delete">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Products Page -->
+                <section id="products-page" class="page">
+                    <div class="products-container">
+                        <div class="section-header">
+                            <h2>Product Inventory</h2>
+                            <button class="btn btn-primary">+ Add Product</button>
+                        </div>
+                        <div class="products-grid">
+                            <div class="product-card">
+                                <div class="product-image">🖥️</div>
+                                <h4>Laptop Pro</h4>
+                                <p class="product-price">$1,299</p>
+                                <p class="product-stock">Stock: 45</p>
+                                <button class="btn btn-secondary">Manage</button>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-image">🖱️</div>
+                                <h4>Wireless Mouse</h4>
+                                <p class="product-price">$29.99</p>
+                                <p class="product-stock">Stock: 120</p>
+                                <button class="btn btn-secondary">Manage</button>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-image">⌨️</div>
+                                <h4>Mechanical Keyboard</h4>
+                                <p class="product-price">$89.99</p>
+                                <p class="product-stock">Stock: 85</p>
+                                <button class="btn btn-secondary">Manage</button>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-image">🎧</div>
+                                <h4>Premium Headphones</h4>
+                                <p class="product-price">$199.99</p>
+                                <p class="product-stock">Stock: 62</p>
+                                <button class="btn btn-secondary">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Page -->
+                <section id="orders-page" class="page">
+                    <div class="orders-container">
+                        <h2>Order Management</h2>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-001</td>
+                                    <td>John Doe</td>
+                                    <td>$1,299</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>2024-02-18</td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-002</td>
+                                    <td>Jane Smith</td>
+                                    <td>$500</td>
+                                    <td><span class="badge badge-processing">Processing</span></td>
+                                    <td>2024-02-17</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports Page -->
+                <section id="reports-page" class="page">
+                    <div class="reports-container">
+                        <h2>Reports</h2>
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h4>Sales Report</h4>
+                                <p>Monthly sales summary</p>
+                                <button class="btn btn-primary">Download</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>User Activity Report</h4>
+                                <p>User engagement metrics</p>
+                                <button class="btn btn-primary">Download</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>Inventory Report</h4>
+                                <p>Stock level analysis</p>
+                                <button class="btn btn-primary">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Page -->
+                <section id="settings-page" class="page">
+                    <div class="settings-container">
+                        <h2>Settings</h2>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Site Name</label>
+                                <input type="text" value="AdminHub" placeholder="Enter site name">
+                            </div>
+                            <div class="form-group">
+                                <label>Admin Email</label>
+                                <input type="email" value="admin@example.com" placeholder="Enter admin email">
+                            </div>
+                            <div class="form-group">
+                                <label>Theme</label>
+                                <select>
+                                    <option>Light Mode</option>
+                                    <option>Dark Mode</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Enable Notifications
+                                </label>
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
